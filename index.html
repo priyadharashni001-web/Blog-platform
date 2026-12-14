@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Platform with Comments</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <h1 class="logo">DevBlog</h1>
+      <div id="nav-actions" class="nav-actions"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Auth Modal / Section -->
+    <section id="auth-section" class="card auth-card hidden">
+      <div class="auth-tabs">
+        <button id="tab-login" class="tab active" onclick="switchAuthTab('login')">Login</button>
+        <button id="tab-register" class="tab" onclick="switchAuthTab('register')">Register</button>
+      </div>
+      <form id="auth-form" onsubmit="handleAuth(event)">
+        <div id="name-group" class="form-group hidden">
+          <label for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Email</label>
+          <input type="email" id="auth-email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" required placeholder="••••••••" />
+        </div>
+        <p id="auth-error" class="error-text"></p>
+        <div class="form-actions">
+          <button type="submit" id="auth-submit-btn" class="btn btn-primary">Login</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleAuthModal(false)">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Create / Edit Post Form -->
+    <section id="post-editor" class="card editor-card hidden">
+      <h2 id="editor-title">Create New Blog Post</h2>
+      <form id="post-form" onsubmit="handleSavePost(event)">
+        <input type="hidden" id="edit-post-id" />
+        <div class="form-group">
+          <label for="post-title">Post Title</label>
+          <input type="text" id="post-title" required placeholder="Enter an engaging title..." />
+        </div>
+        <div class="form-group">
+          <label for="post-content">Content</label>
+          <textarea id="post-content" rows="5" required placeholder="Write your article here..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Publish Post</button>
+          <button type="button" class="btn btn-secondary" onclick="closeEditor()">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Blog Posts Feed -->
+    <section class="feed-header">
+      <h2>Latest Articles</h2>
+      <button id="new-post-btn" class="btn btn-primary hidden" onclick="openEditor()">+ Write Post</button>
+    </section>
+
+    <div id="posts-container" class="posts-list"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
